@@ -1,0 +1,88 @@
+---
+title: "Planters, Bowls, and Decorative Flower Pots"
+description: "Shape and fire planters, plant bowls, cupellas, garden pots, bud vases, and square pots. Each vessel can hold items and be painted and glazed with dye."
+---
+
+Lili's Pottery includes seven display vessel shapes — planter, plant bowl, cupella, bud vase, vase, garden pot, and square pot. You shape each one at the [Pottery Table](/stations/pottery-table) from a clay ball, then fire it in the [Kiln](/stations/kiln). Optionally, fire the piece alongside a dye item to produce a colored variant. All seven shapes accept small flowers or plants placed by right-clicking, and all support [painting and glazing](/pottery/painting-and-glazing).
+
+## Shapes and storage types
+
+Each shape uses one of three internal storage types that determine what items it can hold and how many slots it provides.
+
+| Shape | Storage type | Slots | Accepts |
+|---|---|---|---|
+| Planter | `lilis_pottery:planter` | 2 | Small flowers |
+| Plant bowl | `lilis_pottery:flower_pot` | 1 | Small flowers |
+| Cupella | `lilis_pottery:flower_pot` | 1 | Small flowers |
+| Bud vase | `lilis_pottery:flower_pot` | 1 | Small flowers |
+| Vase | `lilis_pottery:flower_pot` | 1 | Small flowers |
+| Garden pot | `lilis_pottery:tall_flower_pot` | 1 | Tall flowers |
+| Square pot | `lilis_pottery:flower_pot` | 1 | Small flowers |
+
+<Note>
+  The garden pot uses the `tall_flower_pot` storage type, so it accepts tall flowers (such as sunflowers and rose bushes) rather than small ones.
+</Note>
+
+## Crafting
+
+You craft the pottery form at the Pottery Table, then fire it in the Kiln to produce the finished vessel. To get a colored variant, add a dye item alongside the pottery form in the Kiln as a modifier.
+
+<Steps>
+  <Step title="Gather clay balls">
+    Mine clay blocks in the world or craft colored clay balls from colored clay blocks. Each pottery form requires one clay ball.
+  </Step>
+  <Step title="Shape at the Pottery Table">
+    Open the [Pottery Table](/stations/pottery-table) and place a clay ball in the input slot. Select the shape you want — planter, plant bowl, cupella, bud vase, vase, garden pot, or square pot. Take the resulting green-ware form from the output slot.
+  </Step>
+  <Step title="Fire in the Kiln">
+    Open the [Kiln](/stations/kiln) and place the pottery form in the base slot. Add fuel below. To produce a colored variant, place a dye item (any item in the `lilis_pottery:dyes` tag) in the modifier slot. The Kiln fires the piece over time and outputs the finished vessel.
+  </Step>
+</Steps>
+
+<Tip>
+  Each color variant is its own distinct item (for example, `lilis_pottery:red_planter` vs `lilis_pottery:planter`). The clay ball you use at the Pottery Table determines the item variant — a `red_clay_ball` produces `red_planter`, a `blue_clay_ball` produces `blue_planter`, and so on. Firing in the Kiln with a dye then adds painted RGB color data on top of the variant.
+</Tip>
+
+## Placing items in vessels
+
+Once a vessel is placed in the world, you interact with it directly to insert and remove items.
+
+- **Right-click an empty section** with a compatible item in hand to place that item into the vessel.
+- **Right-click an occupied section** (with an empty hand or any item) to remove the stored item and return it to your inventory.
+
+The planter has two sections side by side — left and right — so you can hold two plants at once. All other shapes have a single section.
+
+When you break a vessel, any stored items drop as separate item entities alongside the vessel itself.
+
+## Block state: PAINTED
+
+Every display vessel has a `PAINTED` boolean block state. This property is `false` by default and becomes `true` when the vessel carries paint data from a firing with dye. The `PAINTED` state is used by the renderer to apply the painted color overlay. When you hover over a painted vessel in your inventory, the tooltip shows the nearest named dye color (for example, "Painted: Red").
+
+## Color variants
+
+All seven shapes come in six variants. Natural (no color prefix) is the base form shaped from vanilla `clay_ball`. The five colored variants are shaped at the Pottery Table using the corresponding colored clay ball — for example, shaping with `red_clay_ball` always produces the red variant.
+
+<CardGroup cols={3}>
+  <Card title="Natural" icon="circle">
+    `planter`, `plant_bowl`, `cupella`, `bud_vase`, `vase`, `garden_pot`, `square_pot`
+  </Card>
+  <Card title="Red" icon="circle">
+    `red_planter`, `red_plant_bowl`, `red_cupella`, `red_bud_vase`, `red_vase`, `red_garden_pot`, `red_square_pot`
+  </Card>
+  <Card title="Yellow" icon="circle">
+    `yellow_planter`, `yellow_plant_bowl`, `yellow_cupella`, `yellow_bud_vase`, `yellow_vase`, `yellow_garden_pot`, `yellow_square_pot`
+  </Card>
+  <Card title="White" icon="circle">
+    `white_planter`, `white_plant_bowl`, `white_cupella`, `white_bud_vase`, `white_vase`, `white_garden_pot`, `white_square_pot`
+  </Card>
+  <Card title="Blue" icon="circle">
+    `blue_planter`, `blue_plant_bowl`, `blue_cupella`, `blue_bud_vase`, `blue_vase`, `blue_garden_pot`, `blue_square_pot`
+  </Card>
+  <Card title="Black" icon="circle">
+    `black_planter`, `black_plant_bowl`, `black_cupella`, `black_bud_vase`, `black_vase`, `black_garden_pot`, `black_square_pot`
+  </Card>
+</CardGroup>
+
+## Painting and glazing
+
+Any display vessel can be painted and glazed after firing. Paint is applied during Kiln firing with a dye modifier; glaze is applied by right-clicking a placed, painted vessel with a honeycomb in hand. For the full process — including glaze strength, maximum applications, and NBT data — see [Painting and glazing](/pottery/painting-and-glazing).

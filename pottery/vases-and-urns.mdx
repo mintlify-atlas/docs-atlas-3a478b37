@@ -1,0 +1,92 @@
+---
+title: "Vases, Urns, and Amphores in Lili's Pottery"
+description: "Urns and amphores are decorative storage vessels that can hold items, display paint and glaze, and protect your inventory when carried on death."
+---
+
+Lili's Pottery includes three taller vessel shapes: the vase, the urn, and the amphore. The vase is a slender display vessel that holds one small flower, just like the plant bowl and cupella. The urn and amphore are full storage vessels — each holds up to 41 item stacks — and they carry a unique death mechanic: if you are holding one in your hotbar when you die, it absorbs your entire inventory, keeping it safe until you retrieve the vessel.
+
+## Vase
+
+The vase (`lilis_pottery:vase`) is a decorative vessel using the `flower_pot` storage type. It holds one small flower, inserted and removed by right-clicking. Its silhouette is taller and wider than a standard flower pot, defined by a layered voxel shape:
+
+- Base section: 5–11 wide × 0–2 tall
+- Body: 4–12 wide × 2–10 tall
+- Neck: 5–11 wide × 10–12 tall
+- Lip: 4–12 wide × 12–14 tall
+
+Like all display vessels, the vase supports [painting and glazing](/pottery/painting-and-glazing) and comes in all six color variants.
+
+## Urn
+
+The urn (`lilis_pottery:urn`) is a storage vessel using the `UrnBlock` implementation with the `URN` variant. Its shape is broad at the body and tapers to a flat top with a pronounced rim:
+
+- Body: 4–12 wide × 0–10 tall
+- Neck: 5–11 wide × 10–14 tall
+- Rim: 4–12 wide × 14–16 tall
+
+The urn holds 41 item stacks and stores them in NBT data on its block entity.
+
+## Amphore
+
+The amphore (`lilis_pottery:amphore`) uses the same `UrnBlock` implementation with the `AMPHORE` variant. Its shape is narrower and taller with a pinched waist:
+
+- Base foot: 5–11 wide × 0–1 tall
+- Body: 4–12 wide × 1–9 tall
+- Waist: 6–10 wide × 9–14 tall
+- Mouth: 5–11 wide × 14–16 tall
+
+Like the urn, the amphore holds 41 item stacks.
+
+## Storage and interaction
+
+Both the urn and amphore let you store items directly from the world without opening an inventory screen.
+
+- **Right-click** the vessel with an item in hand to place that item into the next available slot.
+- **Right-click** the vessel with an empty hand to retrieve items.
+
+When you break a placed urn or amphore, all 41 slots drop their contents as item entities alongside the vessel item itself. The vessel item retains its paint and glaze data so you can re-place it without losing the finish.
+
+## NBT data
+
+Each urn and amphore block entity stores the following data:
+
+| Key | Type | Description |
+|---|---|---|
+| `painted` | boolean | Whether the vessel has been painted |
+| `sideColorRgb` | int | RGB value of the paint color |
+| `glazed` | boolean | Whether the vessel has been glazed |
+| `glazeColorRgb` | int | RGB value of the glaze color (copied from `sideColorRgb`) |
+| `glazeStrength` | float | Current glaze strength (0–2.0) |
+
+This data is written to the dropped item when the vessel is broken, and read back when the item is placed again — so paint and glaze persist through the break-and-replace cycle.
+
+## Death mechanic
+
+Carrying an urn or amphore in your inventory gives you a safety net on death. When you die, the `UrnDeathHandler` scans your hotbar first (slots 0–8) then the rest of your inventory for any urn or amphore. If found, it calls `absorbFrom(player)`, which copies up to 41 item stacks from your main inventory, armor slots, and off-hand into the vessel's storage — clearing those slots in the process. The vessel is then placed as a block near your death location with your items locked safely inside.
+
+<Info>
+  The death mechanic absorbs items in slot order: main inventory first (up to 36 slots), then armor (4 slots), then off-hand (1 slot). The vessel holds 41 slots total, so it can cover your entire standard loadout.
+</Info>
+
+See [Urn death mechanic](/mechanics/urn-death-mechanic) for full details on retrieval and edge cases.
+
+## Painting and glazing
+
+Urns and amphores are painted by firing them in the [Kiln](/stations/kiln) with a dye item in the modifier slot. The resulting colored item (for example, `lilis_pottery:red_urn`) carries the color as `sideColorRgb` in its NBT data.
+
+To glaze a placed urn or amphore, right-click it with a honeycomb in hand. Each application adds 0.25 to `glazeStrength`. The glaze color (`glazeColorRgb`) is sourced from `sideColorRgb` — or from the existing `glazeColorRgb` if no side color is set. Glazing is blocked once strength reaches 2.0.
+
+For the complete painting and glazing workflow, see [Painting and glazing](/pottery/painting-and-glazing).
+
+## Color variants
+
+Both the urn and amphore are available in all six color variants.
+
+| Color | Urn | Amphore |
+|---|---|---|
+| Natural | `lilis_pottery:urn` | `lilis_pottery:amphore` |
+| Red | `lilis_pottery:red_urn` | `lilis_pottery:red_amphore` |
+| Yellow | `lilis_pottery:yellow_urn` | `lilis_pottery:yellow_amphore` |
+| White | `lilis_pottery:white_urn` | `lilis_pottery:white_amphore` |
+| Blue | `lilis_pottery:blue_urn` | `lilis_pottery:blue_amphore` |
+| Black | `lilis_pottery:black_urn` | `lilis_pottery:black_amphore` |

@@ -1,0 +1,101 @@
+---
+title: "Handmade Bricks: Rustic Uncolored Ceramic Blocks"
+description: "Handmade bricks are natural-toned ceramic building blocks with full slab, stair, and wall variants. Craft them from vanilla clay bricks for a rustic look."
+---
+
+Handmade bricks are uncolored ceramic building blocks that use the same physical properties as vanilla `Blocks.BRICKS` — identical hardness, blast resistance, and tool requirements — but with a distinctly rougher, hand-crafted appearance. Because they carry no terracotta map color override, they display as the default bricks color on a map, making them easy to integrate with existing vanilla brick structures while giving them a more rustic, natural character.
+
+## Available variants
+
+Handmade bricks come in four forms:
+
+| Block | Block ID |
+|---|---|
+| Full bricks | `handmade_bricks` |
+| Stairs | `handmade_brick_stairs` |
+| Slab | `handmade_brick_slab` |
+| Wall | `handmade_brick_wall` |
+
+There is no chiseled variant for handmade bricks.
+
+## Crafting recipe
+
+You craft handmade bricks at a crafting table by alternating vanilla `minecraft:bricks` blocks with `minecraft:cobblestone` in a 2×2 checkerboard pattern. Each craft yields 4 handmade brick blocks.
+
+```json handmade_bricks.json
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "zx",
+    "xz"
+  ],
+  "key": {
+    "x": { "item": "minecraft:bricks" },
+    "z": { "item": "minecraft:cobblestone" }
+  },
+  "result": {
+    "id": "lilis_pottery:handmade_bricks",
+    "count": 4
+  }
+}
+```
+
+<Info>
+The checkerboard pattern reflects the hand-laid nature of the block — cobblestone provides the rough aggregate texture that distinguishes handmade bricks from the uniform finish of vanilla bricks.
+</Info>
+
+## Crafting variants
+
+Once you have handmade bricks, you can craft slabs in the usual three-in-a-row pattern.
+
+```json handmade_brick_slab.json
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "xxx"
+  ],
+  "key": {
+    "x": { "item": "lilis_pottery:handmade_bricks" }
+  },
+  "result": {
+    "id": "lilis_pottery:handmade_brick_slab",
+    "count": 6
+  }
+}
+```
+
+Stairs and walls follow standard Minecraft crafting patterns using `handmade_bricks` as the input material.
+
+## Stonecutter support
+
+All three variants — slabs, stairs, and walls — are also available at the stonecutter using `handmade_bricks` as input. Use the stonecutter when you want to convert bricks to slabs without the 3-to-6 crafting ratio, or when you need stairs and walls without pre-crafting extra brick blocks.
+
+## Aesthetic comparison
+
+Handmade bricks sit between vanilla bricks and colored bricks in terms of visual character:
+
+| Block | Look | Use case |
+|---|---|---|
+| `minecraft:bricks` | Clean, uniform red-orange | Classic builds, polished structures |
+| `handmade_bricks` | Rough, natural, slightly uneven | Rustic cottages, ruins, farmsteads |
+| `red_bricks` / colored bricks | Saturated terracotta shades | Bold accent walls, Mediterranean style |
+
+Because handmade bricks share vanilla bricks' properties exactly, you can mix them freely with vanilla bricks in the same structure without any hardness or tool mismatch — the visual difference is purely textural.
+
+<Tip>
+Use handmade bricks for the body of a wall and vanilla bricks for trim, or the reverse. Mixed alongside [colored brick blocks](/blocks/colored-bricks), handmade bricks add neutral grounding that prevents the palette from feeling over-saturated. They also work well as flooring beneath pottery vessels and planters, reinforcing the artisanal workshop aesthetic.
+</Tip>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Colored brick blocks" icon="layer-group" href="/blocks/colored-bricks">
+    Five terracotta-toned brick families with chiseled variants and stonecutter support.
+  </Card>
+  <Card title="Clay variants" icon="mountain" href="/clay/clay-variants">
+    The colored clay types used to produce colored brick items.
+  </Card>
+  <Card title="Kiln" icon="fire" href="/stations/kiln">
+    Fire clay and pottery with fuel and dye modifiers.
+  </Card>
+</CardGroup>

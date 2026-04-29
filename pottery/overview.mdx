@@ -1,0 +1,60 @@
+---
+title: "Pottery Vessels: Complete Collection Overview"
+description: "Lili's Pottery includes 54 ceramic vessels in 9 shapes and 6 color variants. Each piece is shaped at the Pottery Table and fired in the Kiln to add color."
+---
+
+Lili's Pottery adds 54 ceramic vessels across 9 distinct shapes, each available in 6 color variants. Every piece starts as raw clay shaped at the [Pottery Table](/stations/pottery-table) and is finished in the [Kiln](/stations/kiln). Once fired, vessels can be painted with a dye modifier and sealed with a honeycomb glaze for a lustrous finish.
+
+## The 9 base shapes
+
+The collection covers two functional categories: display vessels that hold small flowers or plants, and urns and amphores that serve as item storage and carry a special death mechanic.
+
+| Shape | Category | Storage slots |
+|---|---|---|
+| Planter | Display vessel | 2 (side by side) |
+| Plant bowl | Display vessel | 1 |
+| Cupella | Display vessel | 1 |
+| Bud vase | Display vessel | 1 |
+| Vase | Display vessel | 1 |
+| Garden pot | Display vessel | 1 |
+| Square pot | Display vessel | 1 |
+| Urn | Urn / storage | 41 |
+| Amphore | Urn / storage | 41 |
+
+## Color variants
+
+Every shape is available in six variants. The clay color variant (item ID) is set at the [Pottery Table](/stations/pottery-table) by the clay ball you use — a `red_clay_ball` produces a `red_vase`, a `blue_clay_ball` produces a `blue_vase`, and so on. Firing a piece in the Kiln with a dye modifier applies additional painted color as RGB data, independent of the clay variant.
+
+| Variant | Clay ball used | Example item ID |
+|---|---|---|
+| Natural | `minecraft:clay_ball` | `lilis_pottery:vase` |
+| Red | `lilis_pottery:red_clay_ball` | `lilis_pottery:red_vase` |
+| Yellow | `lilis_pottery:yellow_clay_ball` | `lilis_pottery:yellow_vase` |
+| White | `lilis_pottery:white_clay_ball` | `lilis_pottery:white_vase` |
+| Blue | `lilis_pottery:blue_clay_ball` | `lilis_pottery:blue_vase` |
+| Black | `lilis_pottery:black_clay_ball` | `lilis_pottery:black_vase` |
+
+## Functional categories
+
+**Display vessels** (planter, plant bowl, cupella, bud vase, vase, garden pot, square pot) let you insert and remove small flowers or plants by right-clicking. They use the `flower_pot`, `tall_flower_pot`, or `planter` storage types internally. The garden pot accepts tall flowers; the planter holds two plants side by side; all others hold one small flower.
+
+**Urns and amphores** are full storage vessels with 41 item slots. In addition to holding items, an urn or amphore carried in your hotbar will absorb your entire inventory on death, protecting it until you can recover the vessel. See [Urn death mechanic](/mechanics/urn-death-mechanic) for details.
+
+## Painting and glazing
+
+All 54 vessels support painting and glazing. Firing any pottery form alongside a dye item in the Kiln stores the dye's color as `sideColorRgb` on the item (regardless of clay variant). You can then apply honeycomb to a placed vessel that has a paint color to glaze it — up to a maximum glaze strength of 2.0. See [Painting and glazing](/pottery/painting-and-glazing) for the full workflow.
+
+<CardGroup cols={2}>
+  <Card title="Planters, bowls, and decorative flower pots" icon="leaf" href="/pottery/flower-pots">
+    Craft and use the seven display vessel shapes: planter, plant bowl, cupella, bud vase, vase, garden pot, and square pot.
+  </Card>
+  <Card title="Vases, urns, and amphores" icon="jar" href="/pottery/vases-and-urns">
+    Learn about the urn and amphore shapes, their storage capacity, and the death mechanic.
+  </Card>
+  <Card title="Painting and glazing" icon="paintbrush" href="/pottery/painting-and-glazing">
+    Fire pottery with dye to paint it, then seal it with honeycomb for a glaze up to strength 2.0.
+  </Card>
+  <Card title="Pottery Table" icon="table" href="/stations/pottery-table">
+    Shape raw clay balls into green-ware pottery forms ready for firing.
+  </Card>
+</CardGroup>

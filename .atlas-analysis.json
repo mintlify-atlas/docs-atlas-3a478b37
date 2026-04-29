@@ -1,0 +1,81 @@
+{
+  "projectType": "general",
+  "projectName": "Lili's Pottery",
+  "projectDescription": "A Minecraft mod for Fabric and NeoForge that adds colored clay variants, a Pottery Table for shaping vessels, a Kiln for firing and glazing ceramics, and a curated collection of decorative pots, vases, and colored brick blocks.",
+  "theme": "almond",
+  "primaryColor": "#e0b45f",
+  "lightColor": "#89540f",
+  "darkColor": "#e6dbc4",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Getting Started",
+        "pages": [
+          "introduction",
+          "installation",
+          "getting-started"
+        ]
+      },
+      {
+        "group": "Clay & Materials",
+        "pages": [
+          "clay/clay-variants",
+          "clay/obtaining-clay"
+        ]
+      },
+      {
+        "group": "Crafting Stations",
+        "pages": [
+          "stations/pottery-table",
+          "stations/kiln"
+        ]
+      },
+      {
+        "group": "Pottery & Vessels",
+        "pages": [
+          "pottery/overview",
+          "pottery/flower-pots",
+          "pottery/vases-and-urns",
+          "pottery/painting-and-glazing"
+        ]
+      },
+      {
+        "group": "Decorative Blocks",
+        "pages": [
+          "blocks/colored-bricks",
+          "blocks/handmade-bricks"
+        ]
+      },
+      {
+        "group": "Mechanics & Gameplay",
+        "pages": [
+          "mechanics/urn-death-mechanic",
+          "mechanics/advancements"
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "5 colored clay variants (red, yellow, white, blue, black) with worldgen ore spawning and dripstone coloring mechanic",
+    "Pottery Table crafting station for shaping raw clay into pottery forms using custom pottering recipe type",
+    "Kiln firing station that accepts fuel and dye modifiers to fire and color pottery pieces",
+    "54 pottery vessels across 6 color variants: planter, plant bowl, cupella, bud vase, vase, garden pot, square pot, urn, and amphore",
+    "Honeycomb glazing mechanic that applies a shiny protective layer to painted pottery up to strength 2.0",
+    "Colored brick blocks (slabs, stairs, walls, chiseled variants) in 5 terracotta colors plus handmade bricks",
+    "Urn death mechanic: urns in player hotbar absorb inventory on death, preserving items",
+    "16 advancements tracking pottery crafting progression including completionist challenges"
+  ],
+  "publicApiSurface": [
+    "RecipeType: lilis_pottery:pottering (PotteringRecipe — single clay input → pottery output)",
+    "RecipeType: lilis_pottery:firing (FiringRecipe — base + modifier/dye input → colored pottery output)",
+    "Block: lilis_pottery:pottery_table",
+    "Block: lilis_pottery:kiln",
+    "Block: lilis_pottery:planter / red_planter / yellow_planter / white_planter / blue_planter / black_planter",
+    "Block: lilis_pottery:vase / bud_vase / garden_pot / square_pot / cupella / plant_bowl (+ colored variants)",
+    "Block: lilis_pottery:urn / amphore (+ colored variants, supports painted/glazed NBT data)",
+    "Block: lilis_pottery:red_clay / yellow_clay / white_clay / blue_clay / black_clay",
+    "Block: lilis_pottery:red_bricks / yellow_bricks / white_bricks / blue_bricks / black_bricks (+ slabs, stairs, walls, chiseled)",
+    "Item: lilis_pottery:red_clay_ball / yellow_clay_ball / white_clay_ball / blue_clay_ball / black_clay_ball",
+    "Tag: lilis_pottery:dyes (used as modifier input in firing recipes)"
+  ]
+}

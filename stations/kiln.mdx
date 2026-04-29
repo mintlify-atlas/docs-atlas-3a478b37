@@ -1,0 +1,148 @@
+---
+title: "Kiln: Fire and Color Your Pottery"
+description: "The Kiln fires pottery forms with dye and fuel to produce colored ceramic pieces. It has four slots: input, modifier (dye), fuel, and output."
+---
+
+The Kiln is Lili's Pottery's firing station. It takes a pottery form from the [Pottery Table](/stations/pottery-table), a dye modifier, and any standard Minecraft fuel, then burns through a set number of ticks to apply a painted color to the piece. The pottery form's item ID (which determines its shape and clay color variant) is set at the Pottery Table — the Kiln adds painted RGB color on top of that. While firing, the Kiln emits smoke and flame particles from its front face and plays a furnace crackle sound. Break the Kiln at any time and it drops everything in its slots.
+
+## Crafting the Kiln
+
+Craft the Kiln at a vanilla crafting table using the shaped recipe below. You need four mud bricks and one furnace.
+
+```json kiln.json
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": { "item": "minecraft:mud_bricks" },
+    "X": { "item": "minecraft:furnace" }
+  },
+  "pattern": [
+    " # ",
+    "#X#",
+    " # "
+  ],
+  "result": {
+    "count": 1,
+    "id": "lilis_pottery:kiln"
+  }
+}
+```
+
+| Slot | Material |
+|------|----------|
+| Top-middle | Mud brick |
+| Left-middle | Mud brick |
+| Center | Furnace |
+| Right-middle | Mud brick |
+| Bottom-middle | Mud brick |
+
+## Using the Kiln
+
+<Steps>
+  <Step title="Place the Kiln">
+    Set the Kiln down in your world. Like the Pottery Table, it faces you when placed.
+  </Step>
+  <Step title="Open the GUI">
+    Right-click the Kiln to open the firing interface. You will see four distinct slots arranged around a progress indicator.
+  </Step>
+  <Step title="Load your pottery form">
+    Place an uncolored pottery form in the **input slot** (slot 0). Only pottery forms — items from `AbstractStorageBlock` or `UrnBlock` — are accepted here.
+  </Step>
+  <Step title="Add a dye">
+    Place any dye from the `lilis_pottery:dyes` tag in the **modifier slot** (slot 1). This is the color the finished piece will be fired with. All 16 standard Minecraft dyes are supported.
+  </Step>
+  <Step title="Add fuel">
+    Place any standard Minecraft fuel in the **fuel slot** (slot 2). The Kiln uses the same fuel list as a vanilla furnace — wood, coal, lava buckets, and so on all work.
+  </Step>
+  <Step title="Wait for firing to complete">
+    The Kiln lights up and begins consuming fuel. A progress bar tracks the firing duration. When the bar fills, the finished ceramic piece appears in the **output slot** (slot 3). Collect it when ready.
+  </Step>
+</Steps>
+
+## The four slots
+
+| Slot | Index | Accepts |
+|------|-------|---------|
+| Input | 0 | Pottery forms (`AbstractStorageBlock`, `UrnBlock`) |
+| Modifier | 1 | Dye items from `lilis_pottery:dyes` |
+| Fuel | 2 | Any item accepted by a vanilla furnace |
+| Output | 3 | Output only — the finished ceramic piece |
+
+<Note>
+  The modifier slot accepts `DyeItem` instances. During firing, the dye's firework color is written to the `sideColorRgb` NBT field on the output item, and `painted` is set to `true`. If the input item already has a `sideColorRgb` value, the Kiln blends the existing color with the new dye using an equal-weight RGB average — so firing a piece twice produces a mixed color.
+</Note>
+
+## Fuel and burn time
+
+The Kiln uses the same fuel registry as `AbstractFurnaceBlockEntity`. Any fuel that works in a vanilla furnace works in the Kiln: wooden planks, sticks, coal, charcoal, lava buckets, blaze rods, and so on.
+
+Each firing recipe specifies its own `burnTime` in ticks. The amphore recipe, for example, takes **600 ticks (30 seconds)**. Progress resets to zero if the Kiln runs out of fuel mid-firing.
+
+<Tip>
+  Coal and charcoal (1600 ticks per piece) are efficient choices: a single piece of coal fires multiple pottery forms before being consumed.
+</Tip>
+
+## Firing recipe format
+
+The Kiln uses the custom recipe type `lilis_pottery:firing`. Each recipe has a `base` ingredient (the pottery form), a `modifier` ingredient (a dye tag), and a `burnTime` value in ticks. The amphore recipe is a representative example:
+
+```json firing/amphore.json
+{
+  "type": "lilis_pottery:firing",
+  "base": {
+    "item": "lilis_pottery:amphore"
+  },
+  "modifier": {
+    "tag": "lilis_pottery:dyes"
+  },
+  "burnTime": 600
+}
+```
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `type` | string | Always `lilis_pottery:firing` |
+| `base` | Ingredient | The pottery form to fire (item or tag) |
+| `modifier` | Ingredient | The dye modifier, typically the `lilis_pottery:dyes` tag |
+| `burnTime` | int | How many ticks the firing takes. Defaults to `200` if omitted. |
+
+## Visual and audio feedback
+
+When the Kiln is actively firing (`LIT` block state = `true`):
+
+- **Smoke and flame particles** emit from the front face of the block.
+- **Furnace crackle sound** (`minecraft:block.furnace.fire_crackle`) plays at random intervals.
+
+When the Kiln is broken, it drops all items currently in its four slots at the block's position.
+
+## Supported dyes
+
+The `lilis_pottery:dyes` item tag includes all 16 standard Minecraft dyes:
+
+```json tags/item/dyes.json
+{
+  "replace": false,
+  "values": [
+    "minecraft:white_dye",
+    "minecraft:orange_dye",
+    "minecraft:magenta_dye",
+    "minecraft:light_blue_dye",
+    "minecraft:yellow_dye",
+    "minecraft:lime_dye",
+    "minecraft:pink_dye",
+    "minecraft:gray_dye",
+    "minecraft:light_gray_dye",
+    "minecraft:cyan_dye",
+    "minecraft:purple_dye",
+    "minecraft:blue_dye",
+    "minecraft:brown_dye",
+    "minecraft:green_dye",
+    "minecraft:red_dye",
+    "minecraft:black_dye"
+  ]
+}
+```
+
+## Glazing is separate
+
+Firing in the Kiln colors your pottery, but glazing is a distinct step performed on a placed pottery block using honeycomb — not inside the Kiln GUI. See [Painting and glazing](/pottery/painting-and-glazing) for full details on the honeycomb glaze mechanic.

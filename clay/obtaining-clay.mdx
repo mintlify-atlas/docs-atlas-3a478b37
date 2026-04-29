@@ -1,0 +1,94 @@
+---
+title: "How to obtain colored clay"
+description: "Find colored clay through underground ore generation, near water in swamps, or create it with the dripstone coloring mechanic using terracotta and water."
+---
+
+There are three ways to acquire colored clay in Lili's Pottery: mining it directly from ore deposits underground, setting up the dripstone coloring mechanic to convert gravel, sand, or clay over time, or crafting a clay block back from four clay balls. This page covers each method in full.
+
+## Mining
+
+Colored clay generates in the world as ore-style blobs that replace clay, gravel, and sand. Every color has a standard placement and a swamp placement; in swamp biomes the feature also replaces dirt, and the blob generates at a lower Y range closer to water level.
+
+| Color  | Standard Y range | Swamp Y range | Extra placement        |
+|--------|-----------------|---------------|------------------------|
+| Red    | Y 48–80         | Y 32–64       | —                      |
+| Yellow | Y 48–80         | Y 32–64       | —                      |
+| White  | Y 64–96         | Y 32–64       | —                      |
+| Blue   | Y 48–80         | Y 32–64       | Lush caves (Y 0–56)    |
+| Black  | Y 32–64         | Y 32–64       | —                      |
+
+Each blob generates up to 24 blocks. Look for clay, gravel, or sand deposits and you will often find colored clay nearby. Swamps are especially productive for yellow, blue, white, and black clay.
+
+<Note>
+  The advancement **get_clay** completes as soon as you obtain any one clay ball type — vanilla `minecraft:clay_ball` or any of the five colored variants. You do not need all six at once. See [Advancements](/mechanics/advancements) for the full progression tree.
+</Note>
+
+## Dripstone coloring
+
+The dripstone coloring mechanic lets you convert gravel, sand, or vanilla clay blocks into colored clay without mining. The color is determined by the terracotta block you place above the dripstone structure, making this a fully renewable source once you have terracotta.
+
+Every 5 ticks, the game samples 128 random positions within 16 blocks horizontally and 8 blocks vertically of each player. If a valid structure is found at any sampled position, the target block converts immediately.
+
+### Color mappings
+
+| Terracotta block         | Produces         |
+|--------------------------|------------------|
+| `red_terracotta`         | Red clay         |
+| `yellow_terracotta`      | Yellow clay      |
+| `white_terracotta`       | White clay       |
+| `blue_terracotta`        | Blue clay        |
+| `black_terracotta`       | Black clay       |
+
+### Structure layout
+
+Build the column from bottom to top as follows:
+
+```
+Y+4  [Water source block]
+Y+3  [Colored terracotta]
+Y+2  [Pointed dripstone, tip facing down]
+Y+1  [Air]
+Y+0  [Target block — gravel, sand, or clay]
+```
+
+<Steps>
+  <Step title="Choose a target block">
+    Place a gravel, sand, or vanilla clay block at the base position (Y+0). This is the block that will be converted.
+  </Step>
+  <Step title="Leave air above it">
+    The block directly above the target (Y+1) must be air. The conversion will not trigger if anything occupies this space.
+  </Step>
+  <Step title="Place a pointed dripstone tip">
+    At Y+2, place a pointed dripstone block with its tip facing **down**. A single dripstone tip — not a stalagmite — is required.
+  </Step>
+  <Step title="Place colored terracotta">
+    At Y+3, place the terracotta color that matches the clay you want to produce. See the color mappings table above.
+  </Step>
+  <Step title="Place a water source">
+    At Y+4, directly above the terracotta, place a water source block. Still water works; flowing water does not need to be tested — a source block is reliable.
+  </Step>
+  <Step title="Stay nearby">
+    Remain within 16 blocks horizontally and 8 blocks vertically of your structure. The mechanic only runs around loaded players.
+  </Step>
+</Steps>
+
+<Tip>
+  The dripstone coloring mechanic is a fully renewable source of colored clay. Set up several columns with different terracotta colors to farm all five variants at once. The conversion runs every 5 ticks per player, so staying close speeds up your yield.
+</Tip>
+
+## Crafting clay blocks from clay balls
+
+If you have excess clay balls of one color, you can craft them back into a clay block using the standard 2×2 crafting pattern — the same recipe as vanilla clay:
+
+```
+[ # ][ # ]
+[ # ][ # ]
+```
+
+Where `#` is any single colored clay ball (e.g., `lilis_pottery:red_clay_ball`). Four matching clay balls produce one colored clay block. You can do this in your personal crafting grid or at any crafting table.
+
+This is useful when you want to transport large amounts of clay more compactly, or when you need a clay block for building and have only balls on hand.
+
+---
+
+Once you have colored clay, head to the [Pottery Table](/stations/pottery-table) to start shaping it, or check [colored bricks](/blocks/colored-bricks) to see what building blocks you can craft from your clay balls.

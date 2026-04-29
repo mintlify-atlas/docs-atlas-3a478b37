@@ -1,0 +1,146 @@
+---
+title: "Colored Brick Blocks: Red, Yellow, White, Blue, Black"
+description: "Lili's Pottery adds colored brick blocks in five terracotta shades. Each color includes full bricks, slabs, stairs, walls, and a chiseled variant."
+---
+
+Lili's Pottery adds five families of colored brick blocks — red, yellow, white, blue, and black — each fired from their matching clay and shaped into a complete set of building variants. Every color shares the same crafting pipeline and produces blocks with `MapColor.TERRACOTTA_*` map colors, so they appear distinctly on a map and blend naturally with terracotta palettes.
+
+## Available variants
+
+Each of the five colors provides the following blocks:
+
+| Variant | Block ID (red example) | Notes |
+|---|---|---|
+| Full bricks | `red_bricks` | Base building block |
+| Stairs | `red_brick_stairs` | Full stair shape |
+| Slab | `red_brick_slab` | Half-height slab |
+| Wall | `red_brick_wall` | Connectable wall |
+| Chiseled | `chiseled_red_bricks` | Decorative, no slab/stair/wall |
+
+The same pattern applies for `yellow_*`, `white_*`, `blue_*`, and `black_*`. There is also a standalone `chiseled_bricks` block (no color prefix) crafted from vanilla brick slabs.
+
+## Crafting workflow
+
+Getting from raw clay to a finished brick block takes a few steps. Each stage converts your material into the next form needed for crafting.
+
+<Steps>
+  <Step title="Obtain colored clay">
+    Find colored clay deposits underground or near water bodies. Mine a colored clay block to receive colored clay balls directly. See [Clay Variants](/clay/clay-variants) and [Obtaining Clay](/clay/obtaining-clay) for biome locations and generation details.
+  </Step>
+  <Step title="Fire clay balls into brick items">
+    Place a colored clay ball (e.g. `red_clay_ball`) in a [Kiln](/stations/kiln) with fuel. After 200 ticks (10 seconds) it produces one `red_brick` item, granting 0.3 experience. You can also smelt clay balls in a standard furnace using the same recipe.
+
+    ```json red_brick.json
+    {
+      "type": "minecraft:smelting",
+      "category": "misc",
+      "cookingtime": 200,
+      "experience": 0.3,
+      "ingredient": {
+        "item": "lilis_pottery:red_clay_ball"
+      },
+      "result": {
+        "id": "lilis_pottery:red_brick"
+      }
+    }
+    ```
+  </Step>
+  <Step title="Craft brick items into the bricks block">
+    Arrange four colored brick items in a 2×2 pattern in a crafting table to produce one colored bricks block.
+
+    ```json red_bricks.json
+    {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "key": {
+        "#": { "item": "lilis_pottery:red_brick" }
+      },
+      "pattern": [
+        "##",
+        "##"
+      ],
+      "result": {
+        "count": 1,
+        "id": "lilis_pottery:red_bricks"
+      }
+    }
+    ```
+  </Step>
+  <Step title="Craft or cut variant blocks">
+    Use the colored bricks block as input to craft slabs, stairs, and walls at a crafting table, or cut them more efficiently at a stonecutter.
+  </Step>
+</Steps>
+
+## Stonecutter support
+
+All variant blocks — slabs, stairs, and walls — are available at the stonecutter using the full bricks block as input. This is more efficient than crafting in some cases (for example, the stonecutter yields 2 slabs per brick block, while the crafting recipe yields 6 from 3 blocks).
+
+```json red_brick_slab_from_stonecutting.json
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "lilis_pottery:red_bricks"
+  },
+  "result": {
+    "count": 2,
+    "id": "lilis_pottery:red_brick_slab"
+  }
+}
+```
+
+## Chiseled variants
+
+Every color has a chiseled counterpart — `chiseled_red_bricks`, `chiseled_yellow_bricks`, and so on. Chiseled variants are purely decorative and do not have their own slab, stair, or wall forms. Craft them by stacking two slabs of the matching color vertically in a crafting table.
+
+```json chiseled_red_bricks.json
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": { "item": "lilis_pottery:red_brick_slab" }
+  },
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lilis_pottery:chiseled_red_bricks"
+  }
+}
+```
+
+The uncolored `chiseled_bricks` block follows the same two-slab recipe but uses vanilla `minecraft:brick_slab` as input instead.
+
+## Map colors
+
+Each color family maps to a distinct terracotta map color, making colored brick structures easy to identify on a map view:
+
+| Color | MapColor |
+|---|---|
+| Red | `TERRACOTTA_RED` |
+| Yellow | `TERRACOTTA_YELLOW` |
+| White | `TERRACOTTA_WHITE` |
+| Blue | `TERRACOTTA_BLUE` |
+| Black | `TERRACOTTA_BLACK` |
+
+<Tip>
+Mix multiple brick colors to create gradients or banded patterns on large walls. Black bricks pair well with white and blue for a cool-toned palette, while red and yellow together evoke a warm, sun-baked Mediterranean look. Chiseled variants add texture breaks and work well as column caps or window surrounds.
+</Tip>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Clay variants" icon="mountain" href="/clay/clay-variants">
+    Where to find each colored clay type and which biomes they generate in.
+  </Card>
+  <Card title="Obtaining clay" icon="pickaxe" href="/clay/obtaining-clay">
+    Mining, dripstone mechanics, and other ways to gather colored clay.
+  </Card>
+  <Card title="Kiln" icon="fire" href="/stations/kiln">
+    Fire clay balls and pottery in the Kiln using fuel and dye modifiers.
+  </Card>
+  <Card title="Handmade bricks" icon="bricks" href="/blocks/handmade-bricks">
+    Uncolored ceramic bricks with a rustic look, crafted from vanilla bricks.
+  </Card>
+</CardGroup>

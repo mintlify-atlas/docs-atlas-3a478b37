@@ -1,0 +1,88 @@
+---
+title: "Install Lili's Pottery on Fabric or NeoForge"
+description: "Step-by-step guide to installing Lili's Pottery on Minecraft 1.21.1 with Fabric Loader 0.17.2 or NeoForge 21.1.211. Includes required dependencies."
+---
+
+Installing Lili's Pottery takes a few minutes. You download the mod jar and its required dependencies, then drop them all into your Minecraft `mods/` folder. The mod supports two mod loaders for Minecraft 1.21.1: Fabric and NeoForge. Follow the steps for whichever loader you use.
+
+## Prerequisites
+
+Before you start, make sure you have:
+
+- **Java 21** — required by Minecraft 1.21.1.
+- **Minecraft 1.21.1** — the only supported game version.
+- A mod loader already set up: either **Fabric Loader 0.17.2+** or **NeoForge 21.1.211**.
+
+<Info>
+  If you haven't installed a mod loader yet, download [Fabric](https://fabricmc.net/use/) or [NeoForge](https://neoforged.net/) and run their installers before continuing.
+</Info>
+
+## Installation steps
+
+<Tabs>
+  <Tab title="Fabric">
+    <Steps>
+      <Step title="Install Fabric Loader 0.17.2 or later">
+        Run the Fabric installer and select Minecraft **1.21.1** with Fabric Loader **0.17.2** or newer. Launch the game once to generate the `mods/` folder, then close it.
+      </Step>
+      <Step title="Download the required dependencies">
+        You need three files before adding Lili's Pottery itself:
+
+        - **Fabric API 0.116.6+1.21.1** — download from [Modrinth](https://modrinth.com/mod/fabric-api) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/fabric-api).
+        - **Architectury API 13.0.8** (Fabric version) — download from [Modrinth](https://modrinth.com/mod/architectury-api) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/architectury-api).
+      </Step>
+      <Step title="Download Lili's Pottery">
+        Download the Fabric jar for version **1.0.3** from [Modrinth](https://modrinth.com/mod/lilis-pottery) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/lilis-pottery). Make sure you pick the file labelled **fabric**.
+      </Step>
+      <Step title="Place all jars in the mods/ folder">
+        Copy the following three files into your `.minecraft/mods/` folder:
+
+        - `fabric-api-*.jar`
+        - `architectury-*.jar`
+        - `lilis_pottery-*.jar`
+      </Step>
+      <Step title="Launch the game">
+        Start Minecraft using the Fabric profile in the launcher. If the title screen loads without errors, the mod is installed correctly.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="NeoForge">
+    <Steps>
+      <Step title="Install NeoForge 21.1.211">
+        Run the NeoForge installer and select Minecraft **1.21.1** with NeoForge **21.1.211**. Launch the game once to generate the `mods/` folder, then close it.
+      </Step>
+      <Step title="Download the required dependency">
+        You need one file before adding Lili's Pottery itself:
+
+        - **Architectury API 13.0.8** (NeoForge version) — download from [Modrinth](https://modrinth.com/mod/architectury-api) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/architectury-api).
+      </Step>
+      <Step title="Download Lili's Pottery">
+        Download the NeoForge jar for version **1.0.3** from [Modrinth](https://modrinth.com/mod/lilis-pottery) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/lilis-pottery). Make sure you pick the file labelled **neoforge**.
+      </Step>
+      <Step title="Place all jars in the mods/ folder">
+        Copy the following two files into your `.minecraft/mods/` folder:
+
+        - `architectury-*.jar`
+        - `lilis_pottery-*.jar`
+      </Step>
+      <Step title="Launch the game">
+        Start Minecraft using the NeoForge profile in the launcher. If the title screen loads without errors, the mod is installed correctly.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+<Warning>
+  Always match the loader version to the jar you downloaded. Placing a Fabric jar into a NeoForge instance (or vice versa) will crash the game on startup.
+</Warning>
+
+## Required dependencies summary
+
+| Dependency | Version | Fabric | NeoForge |
+|---|---|---|---|
+| Fabric API | 0.116.6+1.21.1 | Required | Not needed |
+| Architectury API | 13.0.8 | Required | Required |
+
+## Next steps
+
+Once the mod is installed, head to [Getting started](/getting-started) to learn the core crafting loop.

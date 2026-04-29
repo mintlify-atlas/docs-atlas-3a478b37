@@ -1,0 +1,110 @@
+---
+title: "Pottery Table: Shape Clay into Ceramic Forms"
+description: "The Pottery Table is Lili's Pottery's shaping station. Place a clay ball in the single input slot to produce an uncolored pottery form ready for the Kiln."
+---
+
+The Pottery Table is your first dedicated crafting station in Lili's Pottery. Right-click it to open a single-slot GUI, drop in a clay ball, and the table converts it into one of nine uncolored pottery forms. Those raw forms are the starting point for every colored ceramic piece in the mod — they head to the [Kiln](/stations/kiln) next to become finished, dyed pottery.
+
+## Crafting the Pottery Table
+
+You build the Pottery Table at a standard vanilla crafting table using the shaped recipe below.
+
+```json pottery_table.json
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "L": { "item": "minecraft:leather" },
+    "R": { "item": "minecraft:redstone" },
+    "C": { "item": "minecraft:cauldron" },
+    "P": { "tag": "minecraft:planks" }
+  },
+  "pattern": [
+    "IL ",
+    "RC ",
+    "PP "
+  ],
+  "result": {
+    "id": "lilis_pottery:pottery_table"
+  }
+}
+```
+
+| Slot | Material |
+|------|----------|
+| Top-left | Iron ingot |
+| Top-middle | Leather |
+| Middle-left | Redstone |
+| Middle-middle | Cauldron |
+| Bottom row | Any two wooden planks |
+
+<Note>
+  There is also a decorative **Lili's Pottery Table** variant (`lilis_pottery:lilis_pottery_table`). Craft it by placing a Pottery Table in the center of a crafting grid with a pink dye in each of the four cardinal positions (top, bottom, left, right). It functions identically to the standard table.
+</Note>
+
+## Using the Pottery Table
+
+<Steps>
+  <Step title="Place the table">
+    Set the Pottery Table down anywhere in your world. It automatically faces you when placed, using the `HORIZONTAL_FACING` block state.
+  </Step>
+  <Step title="Open the GUI">
+    Right-click the table (with or without an item in hand) to open the shaping interface. The GUI contains a single input slot and a single output slot.
+  </Step>
+  <Step title="Insert a clay ball">
+    Place a clay ball in the input slot. Use `minecraft:clay_ball` to produce a natural (uncolored) form, or use a colored clay ball — `lilis_pottery:red_clay_ball`, `yellow_clay_ball`, `white_clay_ball`, `blue_clay_ball`, or `black_clay_ball` — to produce the matching colored variant directly.
+  </Step>
+  <Step title="Collect your form">
+    Take the pottery form from the output slot. The item is ready to be placed in the world or fired in the [Kiln](/stations/kiln) with a dye modifier to add painted color.
+  </Step>
+</Steps>
+
+## What you can make
+
+Every pottering recipe takes a single clay ball as its input and produces one pottery form. The clay ball color determines the output variant — a vanilla `clay_ball` yields natural forms, while a `red_clay_ball` yields red forms, and so on. The nine base shapes available are:
+
+<CardGroup cols={3}>
+  <Card title="Amphore" />
+  <Card title="Vase" />
+  <Card title="Bud vase" />
+  <Card title="Garden pot" />
+  <Card title="Planter" />
+  <Card title="Plant bowl" />
+  <Card title="Square pot" />
+  <Card title="Urn" />
+  <Card title="Cupella" />
+</CardGroup>
+
+Each shape comes in six color variants determined by the clay ball you use: natural (`clay_ball`), red, yellow, white, blue, or black. To add painted color on top of any form, fire it in the Kiln with a dye modifier — this stores an RGB color value on the item via `sideColorRgb`. For more on the available clay types, see [Clay variants](/clay/clay-variants).
+
+## Pottering recipe format
+
+The Pottery Table uses the custom recipe type `lilis_pottery:pottering`. Each recipe has exactly one `inputItem` ingredient and one `outputItem` stack. The amphore recipe below shows the full structure:
+
+```json pottery/amphore.json
+{
+  "type": "lilis_pottery:pottering",
+  "inputItem": {
+    "item": "minecraft:clay_ball"
+  },
+  "outputItem": {
+    "count": 1,
+    "id": "lilis_pottery:amphore"
+  }
+}
+```
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `type` | string | Always `lilis_pottery:pottering` |
+| `inputItem` | Ingredient | The item or tag that triggers this recipe |
+| `outputItem` | ItemStack | The resulting pottery form, including count |
+
+<Tip>
+  All nine base shapes use `minecraft:clay_ball` as their input, so dropping any clay ball into the Pottery Table will always yield a form — the GUI displays all valid outputs.
+</Tip>
+
+## Next step: fire your forms
+
+Pottery forms produced at the Pottery Table are unfinished. To get a dyed, colored ceramic piece, place the form in the [Kiln](/stations/kiln) along with a dye and standard fuel. See the [Pottery overview](/pottery/overview) for a look at the full range of finished pieces you can create.

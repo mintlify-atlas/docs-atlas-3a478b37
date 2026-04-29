@@ -1,0 +1,167 @@
+---
+title: "Advancements: Pottery Crafting Progression Guide"
+description: "Lili's Pottery includes 16 advancements tracking your pottery journey from your first clay ball to collecting every vessel shape and color variant."
+---
+
+Lili's Pottery ships with 16 advancements that mark your progress through the full crafting loop — from picking up your first clay ball to owning every vessel shape, color, and brick type in the mod. The tree is structured so that each milestone naturally leads to the next, giving you a built-in progression checklist alongside normal gameplay.
+
+## Advancement tree overview
+
+The progression flows in roughly five stages:
+
+1. **Root** — unlocked automatically on your first inventory change
+2. **Getting clay** — obtain any clay ball variant
+3. **Crafting stations** — place a Pottery Table, then a Kiln
+4. **Colored clay balls** — craft each of the five dyed clay ball colors
+5. **Color collections and completionist** — collect all pottery of each color, then every item in the mod
+
+## All 16 advancements
+
+<AccordionGroup>
+  <Accordion title="Lili's Pottery (root)">
+    **Trigger:** any inventory change (`minecraft:inventory_changed` with no conditions)
+
+    This is the mod's root advancement. It unlocks silently — no toast or chat message — as soon as any item enters your inventory. All other advancements branch from here.
+
+    **Icon:** Amphore
+  </Accordion>
+
+  <Accordion title="Getting started with clay (get_clay)">
+    **Trigger:** obtain any one clay ball — vanilla `minecraft:clay_ball` or any of the five mod clay balls (`red_clay_ball`, `yellow_clay_ball`, `white_clay_ball`, `blue_clay_ball`, `black_clay_ball`). Only one is required.
+
+    **Parent:** root
+
+    This is your entry point into the mod's material system. Mine clay in any river or ocean biome to trigger it instantly. See [Clay variants](/clay/clay-variants) for the full guide.
+
+    <Note>
+      As of v1.0.3, this advancement triggers on obtaining **any single** clay ball variant rather than requiring all variants at once. If you updated from an earlier version and already have any clay ball in your inventory, the advancement will fire on the next inventory change.
+    </Note>
+  </Accordion>
+
+  <Accordion title="Set up your workshop (place_pottery_table)">
+    **Trigger:** place a `lilis_pottery:pottery_table` block in the world
+
+    **Parent:** get_clay — frame: goal
+
+    Placing your first [Pottery Table](/stations/pottery-table) unlocks this goal-tier advancement. The pottery table is where you shape raw clay balls into green-ware vessel forms ready for firing.
+  </Accordion>
+
+  <Accordion title="Fire up the kiln (place_kiln)">
+    **Trigger:** place a `lilis_pottery:kiln` block in the world
+
+    **Parent:** place_pottery_table — frame: goal
+
+    Place your first [Kiln](/stations/kiln) to earn this advancement. The kiln fires green-ware forms into finished pottery, optionally with dye to produce colored variants.
+  </Accordion>
+
+  <Accordion title="Glaze your pottery (use_honeycomb_on_pottery)">
+    **Trigger:** use a honeycomb item on any of the nine glaze-compatible pottery blocks (urn, amphore, vase, bud vase, cupella, planter, garden pot, square pot, plant bowl)
+
+    **Parent:** place_kiln
+
+    Right-click a painted, placed vessel with a honeycomb to apply a glaze layer. See [Painting and glazing](/pottery/painting-and-glazing) for the full glazing workflow.
+  </Accordion>
+
+  <Accordion title="Craft a red clay ball (get_red_clay_ball)">
+    **Trigger:** obtain a `lilis_pottery:red_clay_ball`
+
+    **Parent:** place_pottery_table
+
+    Craft a red clay ball at the Pottery Table to unlock this advancement. Red clay balls fire into red pottery in the Kiln.
+  </Accordion>
+
+  <Accordion title="Craft a yellow clay ball (get_yellow_clay_ball)">
+    **Trigger:** obtain a `lilis_pottery:yellow_clay_ball`
+
+    **Parent:** place_pottery_table
+
+    Craft a yellow clay ball at the Pottery Table to unlock this advancement.
+  </Accordion>
+
+  <Accordion title="Craft a white clay ball (get_white_clay_ball)">
+    **Trigger:** obtain a `lilis_pottery:white_clay_ball`
+
+    **Parent:** place_pottery_table
+
+    Craft a white clay ball at the Pottery Table to unlock this advancement.
+  </Accordion>
+
+  <Accordion title="Craft a blue clay ball (get_blue_clay_ball)">
+    **Trigger:** obtain a `lilis_pottery:blue_clay_ball`
+
+    **Parent:** place_pottery_table
+
+    Craft a blue clay ball at the Pottery Table to unlock this advancement.
+  </Accordion>
+
+  <Accordion title="Craft a black clay ball (get_black_clay_ball)">
+    **Trigger:** obtain a `lilis_pottery:black_clay_ball`
+
+    **Parent:** place_pottery_table
+
+    Craft a black clay ball at the Pottery Table to unlock this advancement.
+  </Accordion>
+
+  <Accordion title="Collect all red pottery (get_all_red_pottery)">
+    **Trigger:** obtain a `lilis_pottery:red_urn`
+
+    **Parent:** get_red_clay_ball — frame: challenge — **reward: 250 XP**
+
+    A challenge-tier advancement that grants 250 experience points. Fire red clay balls into every red vessel shape and collect them all, completing with the red urn.
+  </Accordion>
+
+  <Accordion title="Collect all yellow pottery (get_all_yellow_pottery)">
+    **Trigger:** obtain a `lilis_pottery:yellow_urn`
+
+    **Parent:** get_yellow_clay_ball — frame: challenge — **reward: 250 XP**
+
+    Fire yellow clay balls into every yellow vessel shape and collect them all, completing with the yellow urn.
+  </Accordion>
+
+  <Accordion title="Collect all white pottery (get_all_white_pottery)">
+    **Trigger:** obtain a `lilis_pottery:white_urn`
+
+    **Parent:** get_white_clay_ball — frame: challenge — **reward: 250 XP**
+
+    Fire white clay balls into every white vessel shape and collect them all, completing with the white urn.
+  </Accordion>
+
+  <Accordion title="Collect all blue pottery (get_all_blue_pottery)">
+    **Trigger:** obtain a `lilis_pottery:blue_urn`
+
+    **Parent:** get_blue_clay_ball — frame: challenge — **reward: 250 XP**
+
+    Fire blue clay balls into every blue vessel shape and collect them all, completing with the blue urn.
+  </Accordion>
+
+  <Accordion title="Collect all black pottery (get_all_black_pottery)">
+    **Trigger:** obtain a `lilis_pottery:black_urn`
+
+    **Parent:** get_black_clay_ball — frame: challenge — **reward: 250 XP**
+
+    Fire black clay balls into every black vessel shape and collect them all, completing with the black urn.
+  </Accordion>
+
+  <Accordion title="Lili's complete collection (get_everything)">
+    **Trigger:** hold every item in the mod simultaneously — both pottery tables, the kiln, all five colored clay balls, all five colored bricks, all five colored clay blocks, chiseled bricks, handmade bricks and their stair/slab/wall variants, all nine base vessel shapes, all ten colored urns and amphores (two shapes × five colors), and the Lili's Statue
+
+    **Parent:** root — frame: challenge — **reward: 500 XP + completionist loot table**
+
+    This is the mod's completionist challenge. You need one of every item defined in the mod in your inventory at the same time. Completing it grants 500 XP and drops a reward from the `lilis_pottery:advancements/completionist` loot table. The icon is the Lili's Statue, a decorative item that can only be obtained as this reward.
+  </Accordion>
+</AccordionGroup>
+
+## Progression summary
+
+| Stage | Advancements | Frame |
+|---|---|---|
+| Entry | root, get_clay | task (silent / task) |
+| Stations | place_pottery_table, place_kiln | goal |
+| Glazing | use_honeycomb_on_pottery | task |
+| Colored clay | get_red/yellow/white/blue/black_clay_ball | task |
+| Color collections | get_all_red/yellow/white/blue/black_pottery | challenge (+250 XP each) |
+| Completionist | get_everything | challenge (+500 XP + loot) |
+
+<Tip>
+  Use the advancements screen (press **L** by default) as a live checklist while you craft. Each color collection advancement confirms you have finished that color's full vessel lineup before moving on to the next.
+</Tip>

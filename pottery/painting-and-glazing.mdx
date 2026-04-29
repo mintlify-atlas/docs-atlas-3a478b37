@@ -1,0 +1,85 @@
+---
+title: "Painting and Glazing Pottery with Dye and Honeycomb"
+description: "Fire pottery with a dye modifier in the Kiln to paint it, then apply honeycomb to glaze the surface. Glaze strength stacks up to 2.0 with each application."
+---
+
+Pottery in Lili's Pottery supports a two-step finishing process: painting and glazing. Painting happens in the [Kiln](/stations/kiln) by firing a pottery form alongside a dye item. Glazing happens in the world by right-clicking a placed, painted vessel with a honeycomb. Both processes store their results as NBT data on the vessel, and that data persists when you break and re-place the piece.
+
+## Step 1: Painting
+
+Paint is applied during Kiln firing, not after. To produce a painted vessel, you combine the pottery form with a dye modifier in the Kiln.
+
+<Steps>
+  <Step title="Shape your pottery form">
+    Open the [Pottery Table](/stations/pottery-table) and shape a clay ball into the vessel form you want (planter, vase, urn, amphore, and so on). Take the green-ware form from the output slot.
+  </Step>
+  <Step title="Set up the Kiln">
+    Open the [Kiln](/stations/kiln). Place the pottery form in the base input slot and add fuel below the firebox.
+  </Step>
+  <Step title="Add a dye modifier">
+    Place any item in the `lilis_pottery:dyes` tag into the modifier slot. This tells the Kiln which color to paint the vessel. The firing takes 600 ticks (30 seconds) per piece.
+  </Step>
+  <Step title="Collect the painted vessel">
+    When firing completes, take the finished vessel from the output slot. The item now carries `painted: true` and a `sideColorRgb` integer in its NBT data. Hovering over it in your inventory shows the paint color name, resolved to the nearest named `DyeColor` (for example, "Painted: Red").
+  </Step>
+</Steps>
+
+<Note>
+  Firing a pottery form without a dye modifier produces a natural, unpainted vessel. The `painted` flag stays `false` and `sideColorRgb` stays `0`, so glazing with honeycomb will have no visible effect.
+</Note>
+
+## Step 2: Glazing
+
+Glazing seals the painted surface with a wax layer that builds up in increments. You apply it by right-clicking a placed, painted vessel with a honeycomb in hand.
+
+- The `glazeStrength` starts at **1.0** when first applied and increases by **0.25** with each subsequent application.
+- The maximum glaze strength is **2.0** (five total applications starting from 1.0: 1.0 → 1.25 → 1.5 → 1.75 → 2.0).
+- Once `glazeStrength` reaches 2.0, the glaze check (`glazeStrength < 2.0`) blocks further applications and honeycomb is not consumed.
+- Applying honeycomb plays the `HONEYCOMB_WAX_ON` sound at the block's position.
+
+<Warning>
+  Glazing cannot be removed. Once you glaze a vessel, there is no way to revert it to its unglazed state. Make sure you are happy with the paint color before glazing.
+</Warning>
+
+<Steps>
+  <Step title="Place the painted vessel">
+    Place the painted vessel in the world. The `PAINTED` block state becomes `true`, which enables the glazing interaction.
+  </Step>
+  <Step title="Hold honeycomb">
+    Put honeycomb in your main hand (not off-hand). Honeycomb is the only item that triggers the glazing interaction — other items interact with the vessel's item storage instead.
+  </Step>
+  <Step title="Right-click the vessel">
+    Right-click the vessel. You will hear the wax-on sound and `glazeStrength` is set to 1.0 on first application, then increases by 0.25 per additional application up to the maximum of 2.0.
+  </Step>
+</Steps>
+
+<Tip>
+  In Creative mode, honeycomb is not consumed when glazing, so you can apply all eight coats without spending materials.
+</Tip>
+
+## NBT data reference
+
+All paint and glaze state is stored in NBT on the vessel item and block entity.
+
+| Key | Type | Default | Description |
+|---|---|---|---|
+| `painted` | boolean | `false` | Whether the vessel has been painted |
+| `sideColorRgb` | int | `0` | Paint color as a 24-bit RGB integer |
+| `glazed` | boolean | `false` | Whether any glaze has been applied |
+| `glazeColorRgb` | int | `0` | Glaze color (copied from `sideColorRgb` on first application) |
+| `glazeStrength` | float | `1.0` | Current glaze strength. Starts at 1.0 on first glazing; each honeycomb application adds 0.25, up to max 2.0. |
+
+The `glazeColorRgb` value is set from `sideColorRgb` the first time you apply honeycomb. For urns and amphores, it falls back to the existing `glazeColorRgb` if `sideColorRgb` is `0`.
+
+## Persistence through break and re-place
+
+When you break a painted or glazed vessel, the game writes all five NBT fields to the dropped item via `applyPaintData`. When you place the item again, `setPlacedBy` reads those fields back into the block entity and restores the `PAINTED` block state. Your paint and glaze work is never lost by picking up and moving the vessel.
+
+## Tooltip display
+
+When you hover over a painted vessel item, the tooltip shows:
+
+- A "Can be placed" line in an earthy brown color.
+- A prompt to hold **[SHIFT]** for more information.
+- When SHIFT is held: usage hints for inserting and removing items.
+- If the item is painted: "Painted: \<color name\>" where the color name is the nearest `DyeColor` resolved by comparing the stored `sideColorRgb` against all 16 Minecraft dye colors using squared RGB distance.

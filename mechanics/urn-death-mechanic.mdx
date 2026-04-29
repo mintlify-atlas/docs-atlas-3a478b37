@@ -1,0 +1,73 @@
+---
+title: "Urn Death Mechanic: Protect Your Inventory on Death"
+description: "Carrying an urn or amphore when you die causes it to absorb your entire inventory and place itself near your death location, keeping items safe."
+---
+
+When you die with an urn or amphore in your inventory, the game automatically places it near your death location and fills it with everything you were carrying — main inventory, armor, and offhand. Return to the spot, break or open the urn, and retrieve your items. The urn acts as an on-the-spot grave without any server configuration beyond the default gamerule.
+
+## How to use it
+
+<Steps>
+  <Step title="Craft an urn or amphore">
+    Shape the vessel at the [Pottery Table](/stations/pottery-table) and fire it in the [Kiln](/stations/kiln). Both the `urn` and `amphore` shapes work identically for this mechanic. See [Vases and urns](/pottery/vases-and-urns) for crafting details.
+  </Step>
+  <Step title="Keep it in your hotbar">
+    Place the urn in one of your nine hotbar slots (slots 1–9). The mechanic scans your hotbar first, so a hotbar urn is guaranteed to be found before one buried deeper in your inventory.
+  </Step>
+  <Step title="Die">
+    On death, the urn is consumed from your inventory, placed at or near the block position where you died, and filled with your entire inventory. Your inventory is then cleared.
+  </Step>
+  <Step title="Return and collect">
+    Navigate back to your death location. The urn will be sitting in or beside the block where you fell. Break it or open it to recover your items.
+  </Step>
+</Steps>
+
+## Exact placement rules
+
+The mechanic searches for a valid block position in this order:
+
+1. Your exact death block position
+2. One block directly above that position
+3. The eight horizontal neighbors at the same height, then one block above each neighbor
+
+A position is valid when it is within the world border **and** the block at that position can be replaced (air, tall grass, snow layers, and similar replaceable blocks all qualify). The first valid position found is used.
+
+<Warning>
+  If no valid placement position exists — for example, if you die mid-air over the void or inside a fully enclosed space — the urn is **not** consumed and your items drop normally as they would without the mechanic.
+</Warning>
+
+## Activation rules
+
+<AccordionGroup>
+  <Accordion title="Hotbar is scanned first">
+    Slots 0–8 (your hotbar) are checked before slots 9 and above (your main inventory). Only the first urn or amphore found is used — subsequent urns in your inventory are left untouched.
+  </Accordion>
+  <Accordion title="keepInventory disables the mechanic">
+    If the `keepInventory` gamerule is enabled on the server or world, the mechanic does nothing and your items are kept normally. The urn in your inventory is neither consumed nor placed.
+  </Accordion>
+  <Accordion title="The urn is consumed on activation">
+    When the mechanic fires successfully, the urn item is removed from your inventory (the stack is shrunk by one) before your inventory is cleared and absorbed into the placed block entity.
+  </Accordion>
+  <Accordion title="All inventory sections are absorbed">
+    `absorbFrom` copies your main inventory items, armor slots, and offhand slot into the urn's 41 storage slots. Items are packed in order; if you somehow carry more than 41 distinct stacks the overflow is not saved, but a standard survival loadout will always fit.
+  </Accordion>
+</AccordionGroup>
+
+## What happens when you break the urn
+
+Breaking the placed urn drops all stored items at its position. You can also pick up the urn block itself — it retains its paint and glaze data — and re-place it elsewhere before opening it. If another player or a piston moves the block, items drop at that location.
+
+<Note>
+  The urn's paint color and glaze are stored as NBT on the item and are preserved through the death cycle. The placed urn will appear with the same appearance it had in your inventory.
+</Note>
+
+## Tips
+
+<CardGroup cols={2}>
+  <Card title="Keep your urn in the hotbar" icon="layout-grid">
+    A hotbar urn is detected before any urn in your main inventory. Keeping it in slot 1 ensures it is always found first.
+  </Card>
+  <Card title="Paint and glaze your urn" icon="paintbrush" href="/pottery/painting-and-glazing">
+    Painting and glazing your urn makes it easy to spot at your death location, and the styling carries through the death cycle intact.
+  </Card>
+</CardGroup>
